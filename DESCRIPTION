@@ -1,0 +1,26 @@
+Package: SimpleGeneticAlgorithm
+Type: Package
+Title: Basic Genetic Algorithm
+Version: 1.1
+Authors@R: c(
+    person(
+      "Nicholas", "W",
+      email = "nwhite53@student.gsu.edu",
+      role = c("aut", "cre")
+    )
+  )
+Description: An algorithm designed to optimize basic functions. These functions can be written as a single f(x). It will attempt to generate random points to find the smallest value within the min and max given.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.1.1
+Suggests: 
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tidyverse
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/Hurfaderfagerf/SimpleGeneticAlgorithm
+BugReports: https://github.com/Hurfaderfagerf/SimpleGeneticAlgorithm/issues

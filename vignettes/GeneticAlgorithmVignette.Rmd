@@ -1,0 +1,95 @@
+---
+title: "Genetic Algorithm Example"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Genetic Algorithm Example}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(SimpleGeneticAlgorithm)
+```
+
+Given an objective function, the main function will attempt to find the minimum value within the given min and max values. It will return a 1 row, n+1 column matrix, where n is the number of parameters. 
+
+Here is a basic example of what objective functions should be used and a function call. 
+
+```{r function 1}
+set.seed(1)
+  func1 <- function(theta1, theta2) { 
+    (theta1 - 1)^2 + 
+      (theta2 - 2)^2 
+  }
+
+
+ geneticAlgorithm(objective = func1,0,3)
+
+``` 
+Parameters:
+  objective = F(x) which the algorithm will minimize. Default will cause an error. Function must return a value for every possible parameter value between min and max. The returned value must be a number.
+  min = minimum value for generated parameters. Default -10
+  max = maximum value for generated parameters. Default 10
+  maxReps = maximum amount of repetitions. Default 1000
+  maxPoints = maximum amount of points at any given time. Default 50
+  noGrowth = Program will end if no growth is reached within this many repetitions. Default 50
+  mutation = What random change should be added to every point. Possible values: "Uniform", "Guassian", "Adaptive"  Default "Uniform".
+  mutRange = The range that mutation is effected by. The mean of each mutation is the point that is being mutated. Uniform: mutRange is the distance between the lower and upper values. Guassian: The standard deviation for a normal distribution. Adaptive: Effects scaling of range.
+  iterationReturn = If true then the return vector would have the last iteration as the last column.
+
+
+Algorithm returns:  A [1 row,parameters + 1 columns] matrix, where the last value is the minimum F(x) found. Parameters are order as given in F(x). IE: function(x1,x2). Returned value will be [x1,x2,f(x)]. If iterationReturn = TRUE then returned matrix would be [1 row, parameter + 2 columns] matrix, where the last two values is the returned then the iterations needed. IE: function(x1,x2). Returned value will be [x1,x2,f(x),i] if iterationReturn = TRUE.
+
+How are points selected for mutation? Tournament samples with replacement and picks the best. Best value and Best value of that generation are always added in.
+How are the genetics crossover between points? Parameter swap picks two points without replacement and swaps at most half of their parameters.
+
+
+
+
+Here are some other examples using either custom made functions or examples from Wikipedia.
+
+```{r functions and edge cases}
+func1 <- function(theta1, theta2) { 
+    (theta1 - 1)^2 + 
+      (theta2 - 2)^2 
+}
+#Expected values: theta1 = 1, theta2 = 2, f(x) = 0
+
+
+edgeCase1 <- function(a, b,c,d,e) { 
+    return(a^2)
+}
+#Expected values: a=0, f(x)=0: Testing if useless parameters effect it.
+
+
+func2 <- function(x, y) { 
+    2 * sin(x) + .5 * abs(x) + 2 * sin(y) + .5 * abs(y)
+}
+#I created this function myself to test its ability with stranger functions. The values: x = -1.3, y = -1.3, f(x) = -2.554 are very close to the minimum.
+BealeFunction <- function(x,y) { 
+    (1.5-x+x*y)^2 + (2.25 - x + x*y^2)^2 + (2.625 - x + x*y^3)^2
+  }
+#Search area -4.5 to 4.5. Expected values: x = 3, y = .5, f(x) = 0.
+AckleyFunction <- function(x,y) { 
+    -20 * exp(-.2*sqrt(.5*(x^2+y^2)))-exp(.5*(cos(2 * pi * x) + cos(2 * pi * y))) + exp(1) + 20
+  }
+#Search area -10 to 10: Expected values: Expected values: x = 0, y = 0, f(x) = 0
+
+geneticAlgorithm(objective = func1, min = -10, max = 10, maxReps = 100, noGrowth = 5, mutation = "Uniform", mutRange = 1,  iterationReturn = TRUE)
+geneticAlgorithm(objective = edgeCase1, min = -10, max = 10, maxReps = 100, maxPoints = 50, noGrowth = 5, mutation = "Uniform", mutRange = 1,  iterationReturn = TRUE)
+geneticAlgorithm(objective = func2, min = -10, max = 10, maxReps = 100, maxPoints = 50, noGrowth = 5, mutation = "Uniform", mutRange = 1,  iterationReturn = TRUE)
+geneticAlgorithm(objective = BealeFunction, min = -4.5, max = 4.5, maxReps = 100, maxPoints = 100, noGrowth = 10, mutation = "Adaptive", mutRange = 3,  iterationReturn = TRUE)
+geneticAlgorithm(objective = AckleyFunction, min = -10, max = 10, maxReps = 100, maxPoints = 100, noGrowth = 10, mutation = "Adaptive", mutRange = 1,  iterationReturn = TRUE)
+```
+
+
+]
+
+

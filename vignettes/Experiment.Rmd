@@ -1,0 +1,318 @@
+---
+title: "GeneticAlgorithmExperiment"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{GeneticAlgorithmExperiment}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(SimpleGeneticAlgorithm)
+library(ggplot2)
+library(tidyverse)
+```
+
+
+
+
+
+```{r Experiment Beale and Ackley}
+#setup
+word = c("x","y","Best F(x)","Iterations Needed")
+
+
+
+totRuns = 25
+
+
+
+#---------------------------------------------------------------------------------------------------------
+BealeFunction <- function(x,y) { 
+    (1.5-x+x*y)^2 + (2.25 - x + x*y^2)^2 + (2.625 - x + x*y^3)^2
+  }
+#Search area -4.5 to 4.5. Expected values: x = 3, y = .5, f(x) = 0.
+AckleyFunction <- function(x,y) { 
+    -20 * exp(-.2*sqrt(.5*(x^2+y^2)))-exp(.5*(cos(2 * pi * x) + cos(2 * pi * y))) + exp(1) + 20
+  }
+#Search area -10 to 10: Expected values: Expected values: x = 0, y = 0, f(x) = 0
+#---------------------------------------------------------------------------------------------------------
+
+#---------------------------------------------------------------------------------------------------------
+my_function <- function(func,mut,min,max) {
+  geneticAlgorithm(objective = func, min = min, max = max, maxReps = 100, maxPoints = 50, noGrowth = 10, mutation = mut, mutRange = .5,  iterationReturn = TRUE)
+}
+#---------------------------------------------------------------------------------------------------------
+
+set.seed(1) #set seed
+BealeValuesUniform <- replicate(totRuns, my_function(BealeFunction, "uniform",min=-4.5,max=4.5))
+set.seed(1) #set seed
+BealeValuesGuassian <- replicate(totRuns, my_function(BealeFunction,"Guassian",min=-4.5,max=4.5))
+set.seed(1) #set seed
+BealeValuesAdaptive <- replicate(totRuns, my_function(BealeFunction, "Adaptive",min=-4.5,max=4.5))
+#---------------------------------------------------------------------------------------------------------
+set.seed(1) 
+AckleyValuesUniform <- replicate(totRuns, my_function(AckleyFunction, "uniform",min=-10,max=10))
+set.seed(1) #set seed
+AckleyValuesGuassian <- replicate(totRuns, my_function(AckleyFunction,"Guassian",min=-10,max=10))
+set.seed(1) #set seed
+AckleyValuesAdaptive <- replicate(totRuns, my_function(AckleyFunction, "Adaptive",min=-10,max=10))
+#---------------------------------------------------------------------------------------------------------
+print("BEALE EXPERIMENT")
+print("Best iteration:")
+a <- t(BealeValuesUniform[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(BealeValuesGuassian[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(BealeValuesAdaptive[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+for(i in 3:4) {
+dfmeans <- data.frame(
+  "Uniform Mean" = mean(BealeValuesUniform[,i,]),
+  "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
+  "Adaptive Mean" = mean(BealeValuesAdaptive[,i,]),
+  "Uniform Median" = median(BealeValuesUniform[,i,]),
+  "Guassian Median" = median(BealeValuesGuassian[,i,]),
+  "Adaptive Median" = median(BealeValuesAdaptive[,i,])        
+                    )
+
+
+print(word[i])
+print(dfmeans)
+dfBeale <- data.frame(
+  "runs" = 1:totRuns,
+  Uniform = BealeValuesUniform[,i,],
+  Guassian = BealeValuesGuassian[,i,],
+  Adaptive = BealeValuesAdaptive[,i,]
+)
+
+
+
+
+p = (dfBeale %>%
+  pivot_longer(
+    cols = 2:4,
+    names_to = "series",
+    values_to = "value"
+  ) %>%
+  ggplot(aes(x = .data[[names(dfBeale)[1]]], y = value, color = series)) +
+  geom_line() +
+  geom_point() +
+  labs(x = names(df)[1], y = word[i], color = "Column") +
+  theme_minimal()+
+  ggtitle("Beale Function")
+)
+print(p)
+  file_name <- paste0("plotBeale", word[i], ".png")
+  ggsave(filename = file_name, plot = p, width = 6, height = 4, dpi = 300)
+
+
+}
+#---------------------------------------------------------------------------------------------------------
+print("ACKLEY EXPERIMENT")
+print("Best iteration:")
+a <- t(AckleyValuesUniform[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(AckleyValuesGuassian[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(AckleyValuesAdaptive[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+for(i in 3:4) {
+  dfmeans <- data.frame(
+  "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
+  "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
+  "Adaptive Mean" = mean(AckleyValuesAdaptive[,i,]),
+  "Uniform Median" = median(AckleyValuesUniform[,i,]),
+  "Guassian Median" = median(AckleyValuesGuassian[,i,]),
+  "Adaptive Median" = median(AckleyValuesAdaptive[,i,]))
+print(word[i])
+print(dfmeans)
+dfAckley <- data.frame(
+  runs = 1:totRuns,
+  Uniform = AckleyValuesUniform[,i,],
+  Guassian = AckleyValuesGuassian[,i,],
+  Adaptive = AckleyValuesAdaptive[,i,]
+)
+
+
+
+
+p = (dfAckley %>%
+  pivot_longer(
+    cols = 2:4,
+    names_to = "series",
+    values_to = "value"
+  ) %>%
+  ggplot(aes(x = .data[[names(dfAckley)[1]]], y = value, color = series)) +
+  geom_line() +
+  geom_point() +
+  labs(x = names(df)[1], y = word[i], color = "Column") +
+  theme_minimal()+
+
+  ggtitle("Ackley Function"))
+print(p)
+  file_name <- paste0("plotAckley", word[i], ".png")
+  ggsave(filename = file_name, plot = p, width = 6, height = 4, dpi = 300)
+
+}
+```
+Here is the next experiment with thresholds
+```{r Experiment Beale and Ackley Thresholds}
+#setup
+word = c("x","y","Best F(x)","Iterations Needed")
+
+
+
+totRuns = 25
+
+
+
+#---------------------------------------------------------------------------------------------------------
+BealeFunction <- function(x,y) { 
+    (1.5-x+x*y)^2 + (2.25 - x + x*y^2)^2 + (2.625 - x + x*y^3)^2
+  }
+#Search area -4.5 to 4.5. Expected values: x = 3, y = .5, f(x) = 0.
+AckleyFunction <- function(x,y) { 
+    -20 * exp(-.2*sqrt(.5*(x^2+y^2)))-exp(.5*(cos(2 * pi * x) + cos(2 * pi * y))) + exp(1) + 20
+  }
+#Search area -10 to 10: Expected values: Expected values: x = 0, y = 0, f(x) = 0
+#---------------------------------------------------------------------------------------------------------
+
+#---------------------------------------------------------------------------------------------------------
+my_function <- function(func,mut,min,max) {
+  geneticAlgorithm(objective = func, min = min, max = max, maxReps = 1000, maxPoints = 50, noGrowth = 1000, useThreshold = 1e-4, mutation = mut, mutRange = .5,  iterationReturn = TRUE)
+}
+#---------------------------------------------------------------------------------------------------------
+
+set.seed(1) #set seed
+BealeValuesUniform <- replicate(totRuns, my_function(BealeFunction, "uniform",min=-4.5,max=4.5))
+set.seed(1) #set seed
+BealeValuesGuassian <- replicate(totRuns, my_function(BealeFunction,"Guassian",min=-4.5,max=4.5))
+set.seed(1) #set seed
+BealeValuesAdaptive <- replicate(totRuns, my_function(BealeFunction, "Adaptive",min=-4.5,max=4.5))
+#---------------------------------------------------------------------------------------------------------
+set.seed(1) 
+AckleyValuesUniform <- replicate(totRuns, my_function(AckleyFunction, "uniform",min=-10,max=10))
+set.seed(1) #set seed
+AckleyValuesGuassian <- replicate(totRuns, my_function(AckleyFunction,"Guassian",min=-10,max=10))
+set.seed(1) #set seed
+AckleyValuesAdaptive <- replicate(totRuns, my_function(AckleyFunction, "Adaptive",min=-10,max=10))
+#---------------------------------------------------------------------------------------------------------
+print("BEALE EXPERIMENT")
+print("Best iteration:")
+a <- t(BealeValuesUniform[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(BealeValuesGuassian[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(BealeValuesAdaptive[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+for(i in 3:4) {
+dfmeans <- data.frame(
+  "Uniform Mean" = mean(BealeValuesUniform[,i,]),
+  "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
+  "Adaptive Mean" = mean(BealeValuesAdaptive[,i,]),
+  "Uniform Median" = median(BealeValuesUniform[,i,]),
+  "Guassian Median" = median(BealeValuesGuassian[,i,]),
+  "Adaptive Median" = median(BealeValuesAdaptive[,i,])        
+                    )
+
+
+print(word[i])
+print(dfmeans)
+dfBeale <- data.frame(
+  "runs" = 1:totRuns,
+  Uniform = BealeValuesUniform[,i,],
+  Guassian = BealeValuesGuassian[,i,],
+  Adaptive = BealeValuesAdaptive[,i,]
+)
+
+
+
+
+p = (dfBeale %>%
+  pivot_longer(
+    cols = 2:4,
+    names_to = "series",
+    values_to = "value"
+  ) %>%
+  ggplot(aes(x = .data[[names(dfBeale)[1]]], y = value, color = series)) +
+  geom_line() +
+  geom_point() +
+  labs(x = names(df)[1], y = word[i], color = "Column") +
+  theme_minimal()+
+  ggtitle("Beale Function")
+)
+print(p)
+  file_name <- paste0("plotBealeThreshold", word[i], ".png")
+  ggsave(filename = file_name, plot = p, width = 6, height = 4, dpi = 300)
+
+
+}
+#---------------------------------------------------------------------------------------------------------
+print("ACKLEY EXPERIMENT")
+print("Best iteration:")
+a <- t(AckleyValuesUniform[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(AckleyValuesGuassian[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+a <- t(AckleyValuesAdaptive[1,,])
+a <- a[order(a[, ncol(a)-1]), ]
+print(a[1,])
+for(i in 3:4) {
+  dfmeans <- data.frame(
+  "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
+  "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
+  "Adaptive Mean" = mean(AckleyValuesAdaptive[,i,]),
+  "Uniform Median" = median(AckleyValuesUniform[,i,]),
+  "Guassian Median" = median(AckleyValuesGuassian[,i,]),
+  "Adaptive Median" = median(AckleyValuesAdaptive[,i,]))
+print(word[i])
+print(dfmeans)
+dfAckley <- data.frame(
+  runs = 1:totRuns,
+  Uniform = AckleyValuesUniform[,i,],
+  Guassian = AckleyValuesGuassian[,i,],
+  Adaptive = AckleyValuesAdaptive[,i,]
+)
+
+
+
+
+p = (dfAckley %>%
+  pivot_longer(
+    cols = 2:4,
+    names_to = "series",
+    values_to = "value"
+  ) %>%
+  ggplot(aes(x = .data[[names(dfAckley)[1]]], y = value, color = series)) +
+  geom_line() +
+  geom_point() +
+  labs(x = names(df)[1], y = word[i], color = "Column") +
+  theme_minimal()+
+
+  ggtitle("Ackley Function"))
+print(p)
+  file_name <- paste0("plotAckleyThreshold", word[i], ".png")
+  ggsave(filename = file_name, plot = p, width = 6, height = 4, dpi = 300)
+
+}
+```
+
