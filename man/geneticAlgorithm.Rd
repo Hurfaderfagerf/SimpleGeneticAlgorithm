@@ -14,8 +14,8 @@ geneticAlgorithm(
   useThreshold = FALSE,
   mutation = "uniform",
   mutRange = 0.5,
-  mutRate = 0.2,
-  eliteCount = 5,
+  mutRate = 0.1,
+  eliteCount = 4,
   tournamentSampleSize = 2,
   swapRate = 0.7,
   iterationReturn = FALSE
@@ -55,4 +55,8 @@ A [1,parameters + 1] matrix, where the last value is the minimum F(x) found. Par
 }
 \description{
 Basic Genetic Algorithm
+}
+\examples{
+func1 <- function(x,y) {(x-1)^2+(y-2)^2}
+geneticAlgorithm(func1)
 }

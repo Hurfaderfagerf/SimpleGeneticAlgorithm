@@ -19,7 +19,7 @@
 #' @param iterationReturn = If true then the return vector would have the last iteration as the last column.
 #' @returns A [1,parameters + 1] matrix, where the last value is the minimum F(x) found. Parameters are order as given in F(x). IE: function(x1,x2). Returned value will be [x1,x2,f(x)].
 #' @export
-#'
+#' @example man/examples/geneticAlgorithm_ex.R
 
 geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,maxReps = 100, noGrowth = 50, useThreshold = FALSE, mutation = "uniform", mutRange = .5,mutRate = .1, eliteCount = 4, tournamentSampleSize = 2, swapRate = .7,iterationReturn = FALSE  ) {
   generatePoints <- function(parameters = 1, n = maxPoints, min = -5, max = 5, seed = NULL) {
