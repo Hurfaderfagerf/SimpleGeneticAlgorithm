@@ -21,7 +21,7 @@
 #' @export
 #'
 
-geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,maxReps = 100, noGrowth = 50, useThreshold = FALSE, mutation = "uniform", mutRange = .5,mutRate = .2, eliteCount = 5, tournamentSampleSize = 2, swapRate = .7,iterationReturn = FALSE  ) {
+geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,maxReps = 100, noGrowth = 50, useThreshold = FALSE, mutation = "uniform", mutRange = .5,mutRate = .1, eliteCount = 4, tournamentSampleSize = 2, swapRate = .7,iterationReturn = FALSE  ) {
   generatePoints <- function(parameters = 1, n = maxPoints, min = -5, max = 5, seed = NULL) {
     result <- matrix(runif(n*parameters, min = min, max = max), n, parameters)
   }
@@ -64,8 +64,10 @@ geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,max
       sample <- df[row, ,drop = FALSE]
       df <- df[-row, , drop = FALSE]
       if(runif(1,0,1) < swapRate) {
-        n <- sample(1:values,sample(1:(ceiling(values/2)),1), replace=F)
-        sample[, n] <- sample[c(2,1), n] }
+        cols <- sample(1:values,sample(1:(values-1),1), replace=F)
+        mat[, cols] <- rep(colMeans(mat[, cols, drop = FALSE]), each = nrow(mat))
+
+        }
       result <- rbind(result,sample)
     }
     return(result)
@@ -109,7 +111,7 @@ geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,max
     if(maxPoints > eliteCount)
     { start <- eliteCount}
     for(i in start:leng) {
-      if(runif(1,0,1) < mutRate) {
+      if(runif(1,0,1) < mutRate*(noGrowth/5)) {
         result[i,] = result[i,] + matrix(runif(values,-evaluation/2,evaluation/2),1,values)
       }
     }
