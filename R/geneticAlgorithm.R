@@ -22,7 +22,7 @@
 #' @example man/examples/geneticAlgorithm_ex.R
 
 geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,maxReps = 100, noGrowth = 50, useThreshold = FALSE, mutation = "uniform", mutRange = .5,mutRate = .1, eliteCount = 4, tournamentSampleSize = 2, swapRate = .7,iterationReturn = FALSE  ) {
-  generatePoints <- function(parameters = 1, n = maxPoints, min = -5, max = 5, seed = NULL) {
+  generatePoints <- function(parameters = 1, n = maxPoints, max = 5, seed = NULL) {
     result <- matrix(runif(n*parameters, min = min, max = max), n, parameters)
   }
   evaluate_df <- function(df, func, result_col = "result") {

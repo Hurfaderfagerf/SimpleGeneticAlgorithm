@@ -76,7 +76,7 @@ print(a[1,])
 a <- t(BealeValuesAdaptive[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-for(i in 3:4) {
+for(i in 1:4) {
 dfmeans <- data.frame(
   "Uniform Mean" = mean(BealeValuesUniform[,i,]),
   "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
@@ -130,7 +130,7 @@ print(a[1,])
 a <- t(AckleyValuesAdaptive[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-for(i in 3:4) {
+for(i in 1:4) {
   dfmeans <- data.frame(
   "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
   "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
@@ -193,7 +193,7 @@ AckleyFunction <- function(x,y) {
 
 #---------------------------------------------------------------------------------------------------------
 my_function <- function(func,mut,min,max) {
-  geneticAlgorithm(objective = func, min = min, max = max, maxReps = 1000, maxPoints = 50, noGrowth = 1000, useThreshold = 1e-5, mutation = mut, mutRange = .5,  iterationReturn = TRUE)
+  geneticAlgorithm(objective = func, min = min, max = max, maxReps = 250, maxPoints = 50, noGrowth = 1000, useThreshold = 1e-4, mutation = mut, mutRange = .5,  iterationReturn = TRUE)
 }
 #---------------------------------------------------------------------------------------------------------
 
@@ -222,7 +222,7 @@ print(a[1,])
 a <- t(BealeValuesAdaptive[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-for(i in 3:4) {
+for(i in 1:4) {
 dfmeans <- data.frame(
   "Uniform Mean" = mean(BealeValuesUniform[,i,]),
   "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
@@ -276,7 +276,7 @@ print(a[1,])
 a <- t(AckleyValuesAdaptive[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-for(i in 3:4) {
+for(i in 1:4) {
   dfmeans <- data.frame(
   "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
   "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
