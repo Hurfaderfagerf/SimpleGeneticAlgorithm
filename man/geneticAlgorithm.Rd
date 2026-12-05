@@ -36,7 +36,7 @@ geneticAlgorithm(
 
 \item{useThreshold}{= Provide a number for threshold to be used. Threshold is based off of  Default:}
 
-\item{mutation}{= What random change should be added to every point. Possible values: Uniform, Guassian, Adaptive  Default uniform}
+\item{mutation}{= What random change should be added to every point. Possible values: Uniform, Gaussian, Adaptive  Default uniform}
 
 \item{mutRange}{= sd/range, Default .5}
 

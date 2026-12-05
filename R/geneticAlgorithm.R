@@ -10,7 +10,7 @@
 #' @param maxReps = maximum amount of repetitions. Default 1000
 #' @param useThreshold = Provide a number for threshold to be used. Threshold is based off of  Default:
 #' @param noGrowth = Program will end if no growth is reached within this many repetitions. Default 50
-#' @param mutation = What random change should be added to every point. Possible values: Uniform, Guassian, Adaptive  Default uniform
+#' @param mutation = What random change should be added to every point. Possible values: Uniform, Gaussian, Adaptive  Default uniform
 #' @param mutRange = sd/range, Default .5
 #' @param mutRate = Chance that a point which is not an elite gets mutated. Default: 0.25
 #' @param eliteCount = How many of the best points are brought over to the next generation. Default: 5
@@ -87,7 +87,7 @@ geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,max
     result[which(result>max)] = max
     return(result)
   }
-  guassianMutation <- function(result,range,min,max,values, mutRate) {
+  gaussianMutation <- function(result,range,min,max,values, mutRate) {
     leng = nrow(result)
     start <- 2
     if(maxPoints > eliteCount)
@@ -135,7 +135,7 @@ geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,max
   if(is.character(max)) stop('Not a number for max')
   if(min > max) stop('min greater than max')
   if(!is.logical(iterationReturn)) stop('iterationReturn is not TRUE or FALSE')
-  if((tolower(mutation) != "uniform" ) && ( tolower(mutation) != "guassian") && (tolower(mutation) != "adaptive")) stop('Please select uniform, guassian, or adaptive for mutation and put into quotes.')
+  if((tolower(mutation) != "uniform" ) && ( tolower(mutation) != "gaussian") && (tolower(mutation) != "adaptive")) stop('Please select uniform, gaussian, or adaptive for mutation and put into quotes.')
   if(is.character(mutRange)) stop('Not a number for mutation range.')
   if(is.character(mutRate)) stop('Not a number for mutation rate.')
   if(is.character(eliteCount)) stop('Not a number for elite count.')
@@ -181,8 +181,8 @@ geneticAlgorithm <- function(objective, min = -10, max = 10,  maxPoints = 50,max
 
     if(tolower(mutation) == "uniform") { #mutate
       a <- uniformMutation(b, mutRange, min, max, parameters,mutRate)
-    } else if (tolower(mutation)  == "guassian") {
-      a <- guassianMutation(b, mutRange, min, max, parameters,mutRate)
+    } else if (tolower(mutation)  == "gaussian") {
+      a <- gaussianMutation(b, mutRange, min, max, parameters,mutRate)
     }
     else {
       a <- adaptiveMutation(b, mutRange, min, max, parameters, n, i, noGrowth,mutRate)

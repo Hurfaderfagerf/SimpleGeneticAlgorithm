@@ -40,8 +40,8 @@ Parameters:
   maxReps = maximum amount of repetitions. Default 1000
   maxPoints = maximum amount of points at any given time. Default 50
   noGrowth = Program will end if no growth is reached within this many repetitions. Default 50
-  mutation = What random change should be added to every point. Possible values: "Uniform", "Guassian", "Adaptive"  Default "Uniform".
-  mutRange = The range that mutation is effected by. The mean of each mutation is the point that is being mutated. Uniform: mutRange is the distance between the lower and upper values. Guassian: The standard deviation for a normal distribution. Adaptive: Effects scaling of range.
+  mutation = What random change should be added to every point. Possible values: "Uniform", "Gaussian", "Adaptive"  Default "Uniform".
+  mutRange = The range that mutation is effected by. The mean of each mutation is the point that is being mutated. Uniform: mutRange is the distance between the lower and upper values. gaussian: The standard deviation for a normal distribution. Adaptive: Effects scaling of range.
   iterationReturn = If true then the return vector would have the last iteration as the last column.
 
 

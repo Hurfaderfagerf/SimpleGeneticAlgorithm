@@ -54,14 +54,14 @@ my_function <- function(func,mut,min,max) {
 set.seed(1) #set seed
 BealeValuesUniform <- replicate(totRuns, my_function(BealeFunction, "uniform",min=-4.5,max=4.5))
 set.seed(1) #set seed
-BealeValuesGuassian <- replicate(totRuns, my_function(BealeFunction,"Guassian",min=-4.5,max=4.5))
+BealeValuesGaussian <- replicate(totRuns, my_function(BealeFunction,"Gaussian",min=-4.5,max=4.5))
 set.seed(1) #set seed
 BealeValuesAdaptive <- replicate(totRuns, my_function(BealeFunction, "Adaptive",min=-4.5,max=4.5))
 #---------------------------------------------------------------------------------------------------------
 set.seed(1) 
 AckleyValuesUniform <- replicate(totRuns, my_function(AckleyFunction, "uniform",min=-10,max=10))
 set.seed(1) #set seed
-AckleyValuesGuassian <- replicate(totRuns, my_function(AckleyFunction,"Guassian",min=-10,max=10))
+AckleyValuesGaussian <- replicate(totRuns, my_function(AckleyFunction,"Gaussian",min=-10,max=10))
 set.seed(1) #set seed
 AckleyValuesAdaptive <- replicate(totRuns, my_function(AckleyFunction, "Adaptive",min=-10,max=10))
 #---------------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ print("Best iteration:")
 a <- t(BealeValuesUniform[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-a <- t(BealeValuesGuassian[1,,])
+a <- t(BealeValuesGaussian[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
 a <- t(BealeValuesAdaptive[1,,])
@@ -79,10 +79,10 @@ print(a[1,])
 for(i in 1:4) {
 dfmeans <- data.frame(
   "Uniform Mean" = mean(BealeValuesUniform[,i,]),
-  "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
+  "Gaussian Mean" = mean(BealeValuesGaussian[,i,]),
   "Adaptive Mean" = mean(BealeValuesAdaptive[,i,]),
   "Uniform Median" = median(BealeValuesUniform[,i,]),
-  "Guassian Median" = median(BealeValuesGuassian[,i,]),
+  "Gaussian Median" = median(BealeValuesGaussian[,i,]),
   "Adaptive Median" = median(BealeValuesAdaptive[,i,])        
                     )
 
@@ -92,7 +92,7 @@ print(dfmeans)
 dfBeale <- data.frame(
   "runs" = 1:totRuns,
   Uniform = BealeValuesUniform[,i,],
-  Guassian = BealeValuesGuassian[,i,],
+  Gaussian = BealeValuesGaussian[,i,],
   Adaptive = BealeValuesAdaptive[,i,]
 )
 
@@ -124,7 +124,7 @@ print("Best iteration:")
 a <- t(AckleyValuesUniform[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-a <- t(AckleyValuesGuassian[1,,])
+a <- t(AckleyValuesGaussian[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
 a <- t(AckleyValuesAdaptive[1,,])
@@ -133,17 +133,17 @@ print(a[1,])
 for(i in 1:4) {
   dfmeans <- data.frame(
   "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
-  "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
+  "Gaussian Mean" = mean(AckleyValuesGaussian[,i,]),
   "Adaptive Mean" = mean(AckleyValuesAdaptive[,i,]),
   "Uniform Median" = median(AckleyValuesUniform[,i,]),
-  "Guassian Median" = median(AckleyValuesGuassian[,i,]),
+  "Gaussian Median" = median(AckleyValuesGaussian[,i,]),
   "Adaptive Median" = median(AckleyValuesAdaptive[,i,]))
 print(word[i])
 print(dfmeans)
 dfAckley <- data.frame(
   runs = 1:totRuns,
   Uniform = AckleyValuesUniform[,i,],
-  Guassian = AckleyValuesGuassian[,i,],
+  Gaussian = AckleyValuesGaussian[,i,],
   Adaptive = AckleyValuesAdaptive[,i,]
 )
 
@@ -200,14 +200,14 @@ my_function <- function(func,mut,min,max) {
 set.seed(1) #set seed
 BealeValuesUniform <- replicate(totRuns, my_function(BealeFunction, "uniform",min=-4.5,max=4.5))
 set.seed(1) #set seed
-BealeValuesGuassian <- replicate(totRuns, my_function(BealeFunction,"Guassian",min=-4.5,max=4.5))
+BealeValuesGaussian <- replicate(totRuns, my_function(BealeFunction,"Gaussian",min=-4.5,max=4.5))
 set.seed(1) #set seed
 BealeValuesAdaptive <- replicate(totRuns, my_function(BealeFunction, "Adaptive",min=-4.5,max=4.5))
 #---------------------------------------------------------------------------------------------------------
 set.seed(1) 
 AckleyValuesUniform <- replicate(totRuns, my_function(AckleyFunction, "uniform",min=-10,max=10))
 set.seed(1) #set seed
-AckleyValuesGuassian <- replicate(totRuns, my_function(AckleyFunction,"Guassian",min=-10,max=10))
+AckleyValuesGaussian <- replicate(totRuns, my_function(AckleyFunction,"Gaussian",min=-10,max=10))
 set.seed(1) #set seed
 AckleyValuesAdaptive <- replicate(totRuns, my_function(AckleyFunction, "Adaptive",min=-10,max=10))
 #---------------------------------------------------------------------------------------------------------
@@ -216,7 +216,7 @@ print("Best iteration:")
 a <- t(BealeValuesUniform[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-a <- t(BealeValuesGuassian[1,,])
+a <- t(BealeValuesGaussian[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
 a <- t(BealeValuesAdaptive[1,,])
@@ -225,10 +225,10 @@ print(a[1,])
 for(i in 1:4) {
 dfmeans <- data.frame(
   "Uniform Mean" = mean(BealeValuesUniform[,i,]),
-  "Guassian Mean" = mean(BealeValuesGuassian[,i,]),
+  "Gaussian Mean" = mean(BealeValuesGaussian[,i,]),
   "Adaptive Mean" = mean(BealeValuesAdaptive[,i,]),
   "Uniform Median" = median(BealeValuesUniform[,i,]),
-  "Guassian Median" = median(BealeValuesGuassian[,i,]),
+  "Gaussian Median" = median(BealeValuesGaussian[,i,]),
   "Adaptive Median" = median(BealeValuesAdaptive[,i,])        
                     )
 
@@ -238,7 +238,7 @@ print(dfmeans)
 dfBeale <- data.frame(
   "runs" = 1:totRuns,
   Uniform = BealeValuesUniform[,i,],
-  Guassian = BealeValuesGuassian[,i,],
+  Gaussian = BealeValuesGaussian[,i,],
   Adaptive = BealeValuesAdaptive[,i,]
 )
 
@@ -270,7 +270,7 @@ print("Best iteration:")
 a <- t(AckleyValuesUniform[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
-a <- t(AckleyValuesGuassian[1,,])
+a <- t(AckleyValuesGaussian[1,,])
 a <- a[order(a[, ncol(a)-1]), ]
 print(a[1,])
 a <- t(AckleyValuesAdaptive[1,,])
@@ -279,17 +279,17 @@ print(a[1,])
 for(i in 1:4) {
   dfmeans <- data.frame(
   "Uniform Mean" = mean(AckleyValuesUniform[,i,]),
-  "Guassian Mean" = mean(AckleyValuesGuassian[,i,]),
+  "Gaussian Mean" = mean(AckleyValuesGaussian[,i,]),
   "Adaptive Mean" = mean(AckleyValuesAdaptive[,i,]),
   "Uniform Median" = median(AckleyValuesUniform[,i,]),
-  "Guassian Median" = median(AckleyValuesGuassian[,i,]),
+  "Gaussian Median" = median(AckleyValuesGaussian[,i,]),
   "Adaptive Median" = median(AckleyValuesAdaptive[,i,]))
 print(word[i])
 print(dfmeans)
 dfAckley <- data.frame(
   runs = 1:totRuns,
   Uniform = AckleyValuesUniform[,i,],
-  Guassian = AckleyValuesGuassian[,i,],
+  Gaussian = AckleyValuesGaussian[,i,],
   Adaptive = AckleyValuesAdaptive[,i,]
 )
 
